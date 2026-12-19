@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MannMitra India: Teen Mental Health Hub</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <header>
+    <h1>MannMitra India: Teen Mental Health Hub</h1>
+    <p>Free, confidential support and stress-relief tools for students across India. You are not alone.</p>
+  </header>
+
+  <main>
+    <!-- Interactive Breathing Box -->
+    <div class="card" style="text-align: center; border: 2px solid #0d9488;">
+      <h2>Feeling Overwhelmed Right Now?</h2>
+      <p id="breath-text">Press start for a 10-second grounding breath.</p>
+      <button onclick="startBreathing()">Start Calming Breath</button>
+    </div>
+
+    <!-- Opening Script Generator -->
+    <section class="card" style="border-left: 5px solid #0d9488;">
+      <h2>Afraid to Speak? Generate Your Opening Message</h2>
+      <p>Pick what you're going through and your preferred language to get a ready-to-read script for a call or WhatsApp chat:</p>
+      
+      <select id="issue-select" style="padding: 10px; width: 100%; margin-bottom: 10px; border-radius: 6px; font-size: 15px;">
+        <option value="exam">I'm panicking about exams / studies</option>
+        <option value="family">I'm overwhelmed by family pressure</option>
+        <option value="silent">I feel numb / sad and don't know why</option>
+      </select>
+
+      <select id="lang-select" style="padding: 10px; width: 100%; margin-bottom: 15px; border-radius: 6px; font-size: 15px;">
+        <option value="en">English</option>
+        <option value="hi">Hindi (हिंदी)</option>
+        <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+      </select>
+
+      <button onclick="generateScript()">Create My Script</button>
+
+      <div id="script-output" style="background-color: #f1f5f9; padding: 15px; margin-top: 15px; border-radius: 8px; display: none;">
+        <p id="script-text" style="font-style: italic; margin: 0 0 10px 0;"></p>
+        <button onclick="copyScript()" style="background-color: #334155; font-size: 14px; padding: 8px 14px;">Copy Script</button>
+      </div>
+    </section>
+
+    <!-- Searchable Helpline Directory -->
+    <section>
+      <h2>24/7 Free & Confidential Helplines (All India)</h2>
+      <input type="text" id="search-box" onkeyup="filterHelplines()" placeholder="Search by language (Hindi, Punjabi, English) or need..." style="width: 100%; padding: 12px; margin-bottom: 20px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 16px; box-sizing: border-box;">
+
+      <div class="card helpline-card">
+        <h3>Tele-MANAS (Government of India)</h3>
+        <p><strong>Languages:</strong> Hindi, English, Punjabi, and 20+ Indian languages</p>
+        <p>24/7 free government mental health support for exam stress, anxiety, and crisis care.</p>
+        <a href="tel:14416"><button>Call 14416</button></a>
+      </div>
+
+      <div class="card helpline-card">
+        <h3>Childline India (Under 18 Support)</h3>
+        <p><strong>Languages:</strong> Hindi, English, and regional languages</p>
+        <p>24/7 emergency support, abuse protection, and counseling for teens under 18.</p>
+        <a href="tel:1098"><button>Call 1098</button></a>
+      </div>
+
+      <div class="card helpline-card">
+        <h3>Vandrevala Foundation</h3>
+        <p><strong>Languages:</strong> Hindi, English, Marathi, Gujarati, Bengali, Tamil, Telugu</p>
+        <p>24/7 free psychological counseling via phone call and WhatsApp.</p>
+        <a href="tel:+919999666555"><button>Call +91 9999 666 555</button></a>
+      </div>
+
+      <div class="card helpline-card">
+        <h3>iCall (TISS Mumbai)</h3>
+        <p><strong>Languages:</strong> English, Hindi, Marathi, Gujarati, Punjabi, Bengali</p>
+        <p>Free, confidential counseling by trained psychologists (Mon–Sat, 10 AM – 8 PM).</p>
+        <a href="tel:9152987821"><button>Call 9152987821</button></a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Afraid to Make the First Call?</h2>
+      <p>You do not have to share your real name. Trained counselors listen without judging or telling your parents unless you are in immediate danger.</p>
+    </section>
+
+    <section class="card">
+      <h2>How to Talk to Your Parents About Mental Health</h2>
+      <p>Many Indian parents care deeply but weren't taught about mental health growing up. Try starting with physical symptoms they understand:</p>
+      <ul>
+        <li><strong>Start small:</strong> "I've been having trouble sleeping and focusing on studies lately because I feel overwhelmed."</li>
+        <li><strong>Frame it as academic performance:</strong> "Talking to a counselor will help me manage board exam pressure better."</li>
+        <li><strong>Share verified info:</strong> Show them Tele-MANAS (14416) is an official Government of India initiative.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Suggest a Resource (100% Anonymous)</h2>
+      <p>Help us improve this hub for students across India. No email or name required.</p>
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc58ZHX3mTVj_KL2iI2PlfQGUkBwCppD_7WEnNUlDE13baHZQ/viewform?embedded=true" width="100%" height="544" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Disclaimer:</strong> MannMitra India is a student-built informational directory, not a medical service. If you are in immediate danger, please call <strong>112</strong>.</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
+
+

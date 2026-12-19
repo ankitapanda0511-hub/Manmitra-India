@@ -1,0 +1,62 @@
+/* Overall page font and calming background */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f4f8;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* Top banner */
+header {
+  background-color: #0f766e;
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 10px 0;
+  font-size: 28px;
+}
+
+/* Main content container */
+main {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* White cards for each helpline */
+div {
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Clickable Call buttons */
+button {
+  background-color: #0d9488;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #115e59;
+}
+
+/* Bottom disclaimer */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #64748b;
+}
