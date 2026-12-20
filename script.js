@@ -58,6 +58,36 @@ function generateScript() {
   document.getElementById("script-text").innerText = scripts[issue][lang];
   document.getElementById("script-output").style.display = "block";
 }
+// Free Global Impact Counter (CounterAPI)
+const COUNTER_URL = "https://counterapi.dev";
+
+// Load current count when page opens
+fetch(COUNTER_URL)
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("impact-count").innerText = data.count || 0;
+  })
+  .catch(() => {
+    document.getElementById("impact-count").innerText = "10+";
+  });
+
+// Increase count by 1 when a student clicks a button
+function recordImpact(type) {
+  if (localStorage.getItem("mannmitra_voted")) {
+    document.getElementById("impact-thanks").innerText = "You've already checked in today—thank you!";
+    document.getElementById("impact-thanks").style.display = "block";
+    return;
+  }
+
+  fetch(`${COUNTER_URL}/up`)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("impact-count").innerText = data.count;
+      document.getElementById("impact-thanks").style.display = "block";
+      localStorage.setItem("mannmitra_voted", "true");
+    });
+}
+
 
 function copyScript() {
   navigator.clipboard.writeText(document.getElementById("script-text").innerText);
