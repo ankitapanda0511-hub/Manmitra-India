@@ -88,6 +88,16 @@ function recordImpact(type) {
     .then(data => {
       document.getElementById("impact-count").innerText = data.count;
       document.getElementById("impact-thanks").style.display = "block";
+      function shareWhatsApp() {
+  const shareText = "Hey, if you're feeling overwhelmed by exam stress or need someone to talk to, check out MannMitra India (free 24/7 govt helplines, Esc quick-exit, and 6-language call scripts): https://manmitra-india.vercel.app/";
+  if (navigator.share) {
+    navigator.share({ title: "MannMitra India", text: shareText });
+  } else {
+    navigator.clipboard.writeText(shareText);
+    alert("Share message copied! Paste it into any WhatsApp group or chat.");
+  }
+}
+
       localStorage.setItem("mannmitra_voted", "true");
     });
 }
