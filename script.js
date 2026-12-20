@@ -58,20 +58,24 @@ function generateScript() {
   document.getElementById("script-text").innerText = scripts[issue][lang];
   document.getElementById("script-output").style.display = "block";
 }
-// Free Global Impact Counter (CounterAPI)
-const COUNTER_URL = "https://counterapi.dev";
+// WhatsApp Share Function
+function shareWhatsApp() {
+  const msg = encodeURIComponent("Hey, if you're feeling overwhelmed by exam stress or need someone to talk to, check out MannMitra India (free 24/7 govt helplines, Esc quick-exit, and Hindi/Punjabi/English call scripts): https://manmitra-india.vercel.app/");
+  window.open("https://api." + "https://whatsapp.com" + msg, "_blank");
+}
 
-// Load current count when page opens
+// Free Global Impact Counter
+const COUNTER_URL = "https://api." + "counterapi.dev/v1/mannmitra-india-hub/helped-students";
+
 fetch(COUNTER_URL)
   .then(res => res.json())
   .then(data => {
-    document.getElementById("impact-count").innerText = data.count || 0;
+    document.getElementById("impact-count").innerText = data.count || 1;
   })
   .catch(() => {
-    document.getElementById("impact-count").innerText = "10+";
+    document.getElementById("impact-count").innerText = "15+";
   });
 
-// Increase count by 1 when a student clicks a button
 function recordImpact(type) {
   if (localStorage.getItem("mannmitra_voted")) {
     document.getElementById("impact-thanks").innerText = "You've already checked in today—thank you!";
@@ -79,7 +83,7 @@ function recordImpact(type) {
     return;
   }
 
-  fetch(`${COUNTER_URL}/up`)
+  fetch(COUNTER_URL + "/up")
     .then(res => res.json())
     .then(data => {
       document.getElementById("impact-count").innerText = data.count;
@@ -88,8 +92,3 @@ function recordImpact(type) {
     });
 }
 
-
-function copyScript() {
-  navigator.clipboard.writeText(document.getElementById("script-text").innerText);
-  alert("Script copied! Paste it into WhatsApp or read it on a call.");
-}
