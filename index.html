@@ -121,8 +121,16 @@
       <p>Tap once to anonymously record your check-in—your click encourages other students to reach out.</p>
                  <div style="margin-top: 12px;">
             <div style="margin-top: 12px;">
-        <button onclick="shareWhatsApp()" style="background-color: #16a34a; width: 100%; max-width: 340px;">📲 Forward to a Friend on WhatsApp</button>
-      </div>
+        function shareWhatsApp() {
+  const shareText = "Hey, if you're feeling overwhelmed by exam stress or need someone to talk to, check out MannMitra India (free 24/7 govt helplines, Esc quick-exit, and 6-language call scripts): https://manmitra-india.vercel.app/";
+  if (navigator.share) {
+    navigator.share({ title: "MannMitra India", text: shareText });
+  } else {
+    navigator.clipboard.writeText(shareText);
+    alert("Share message copied! Paste it into any WhatsApp group or chat.");
+  }
+}
+
 
       
       <div style="background: transparent; box-shadow: none; padding: 0; margin: 15px 0;">
